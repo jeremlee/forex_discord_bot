@@ -3,6 +3,10 @@
 A lightweight and fast foreign exchange Discord bot built in **C++**.
 No more need to open up your browser, which may interrupt your conversations with international friends!
 
+![convert](README/convert.png)
+![result](README/convert_result.png)
+![help](README/help.png)
+
 ---
 
 ##  Purpose
