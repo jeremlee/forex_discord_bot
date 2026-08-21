@@ -10,7 +10,7 @@ class currency_handler{
 public:
     static void get_currency_info();
 
-    static double convert_currency(nlohmann::json& data, std::string& currency1, double& amount, std::string& currency2);
+    static void convert_currency(nlohmann::json& data, std::string& currency1, double& amount, std::string& currency2, double& result, std::string& date);
 
 };
 

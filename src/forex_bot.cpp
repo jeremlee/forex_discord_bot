@@ -6,6 +6,7 @@
 #include<sstream>
 #include<iomanip>
 #include<stdexcept>
+#include<cctype>
 
 #include"forex_bot.h"
 #include"macro_defs.h"
@@ -40,10 +41,10 @@ forex_bot::forex_bot() : bot_(std::getenv("BOT_TOKEN")),
 
             try{
                 (this->*(it->second))(event);
-            } catch(const std::invalid_argument& e){
+            } catch(const std::logic_error& e){
                 std::string error_msg(e.what());
                 event.reply(error_msg);
-            }
+            } 
             
         } else{
             std::string error_msg("Command not found!");
@@ -117,9 +118,15 @@ void forex_bot::handle_convert(const dpp::slashcommand_t& event){
     std::string from_currency = std::get<std::string>(event.get_parameter("from"));
     std::string to_currency = std::get<std::string>(event.get_parameter("to"));
 
+    for(char& c : from_currency){ c = static_cast<char>(std::toupper(static_cast<unsigned char>(c))); }
+    for(char& c : to_currency){ c = static_cast<char>(std::toupper(static_cast<unsigned char>(c))); }
+
     double amount = std::get<double>(event.get_parameter("amount")); 
 
-    double result = currency_handler::convert_currency(json_data, from_currency, amount, to_currency);
+    std::string date = "Unknown";
+    double result;
+
+    currency_handler::convert_currency(json_data, from_currency, amount, to_currency, result, date);
 
     std::ostringstream amount_stream_obj;
     amount_stream_obj << std::fixed << std::setprecision(2) << amount;
@@ -127,7 +134,7 @@ void forex_bot::handle_convert(const dpp::slashcommand_t& event){
     std::ostringstream result_stream_obj;
     result_stream_obj << std::fixed << std::setprecision(2) << result;
 
-    std::string reply_msg = "```" + amount_stream_obj.str() + " " + from_currency + " -> " + result_stream_obj.str() + " " + to_currency + "```";
+    std::string reply_msg = "```Date: " + date + "\n\n" + amount_stream_obj.str() + " " + from_currency + "\t=\t" + result_stream_obj.str() + " " + to_currency + "```";
 
     event.reply(reply_msg);
 
