@@ -74,8 +74,8 @@ void forex_bot::start_bot(){
         dpp::slashcommand convert_cmd("convert", "Convert a currency to another", bot_.me.id);
 
             convert_cmd.add_option(dpp::command_option(dpp::co_number, "amount", "The amount to convert", true));
-            convert_cmd.add_option(dpp::command_option(dpp::co_string, "from", "The base currency code (e.g. USD)", true));
-            convert_cmd.add_option(dpp::command_option(dpp::co_string, "to", "The target currency code (e.g. EUR)", true));
+            convert_cmd.add_option(dpp::command_option(dpp::co_string, "from", "The base currency code (e.g. USD / usd)", true));
+            convert_cmd.add_option(dpp::command_option(dpp::co_string, "to", "The target currency code (e.g. EUR / eur)", true));
             
 
         bot_.global_command_create(convert_cmd);
