@@ -14,7 +14,7 @@
 
 nlohmann::json json_data;
 
-forex_bot::forex_bot() : bot_(std::getenv("BOT_TOKEN")),
+forex_bot::forex_bot() try : bot_(std::getenv("BOT_TOKEN")),
                         command_handler_{
                             {"help",    &forex_bot::handle_help},
                             {"listall", &forex_bot::handle_listall},
@@ -53,6 +53,9 @@ forex_bot::forex_bot() : bot_(std::getenv("BOT_TOKEN")),
 
     });
     
+} catch(const std::logic_error& e){
+    std::cout << "Token not found in environment variables!\n";
+    std::exit(1);
 }
 
 forex_bot::~forex_bot(){}
